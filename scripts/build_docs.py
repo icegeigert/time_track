@@ -496,11 +496,25 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_breaks_one_open
     para(doc, "Полные листинги и история коммитов доступны в репозитории Git (Приложение В).", indent=False)
 
     # --- приложение В ---
-    heading(doc, "Приложение В. Ссылка на репозиторий Git")
-    para(doc, "Репозиторий: <укажите адрес удалённого репозитория, например "
-              "https://github.com/<пользователь>/timetrack>.", indent=False)
-    para(doc, "Ветка: main. Теги по этапам: v0.1 (этап I–II), v0.2 (этап III), v0.3 (этап IV), "
-              "v1.0 (этап V).", indent=False)
+    heading(doc, "Приложение В. Репозиторий Git")
+    para(doc, "Проект ведётся в системе контроля версий Git. Локальный репозиторий расположен "
+              "в каталоге timetrack, ветка main. Удалённый репозиторий: "
+              "https://github.com/<пользователь>/timetrack (адрес уточняется при публикации).",
+         indent=False)
+    para(doc, "История коммитов по этапам практики:", indent=False)
+    table(doc, [
+        ["Тег", "Этап", "Содержание коммита"],
+        ["v0.1", "I–II", "ТЗ, user stories, WBS, календарный план, архитектура, ER-модель, диаграммы"],
+        ["v0.2", "III", "Ядро расчёта времени, смены и перерывы, роли, отчёт и CSV, веб-интерфейс"],
+        ["v0.3", "IV", "Тесты (73), тест-план, 12 тест-кейсов, баг-репорты, CI"],
+        ["v1.0", "V", "Руководства, отчёт, дневник, презентация, README"],
+    ], widths=[1.8, 1.8, 12.9], font_size=10.5)
+    para(doc, "Для передачи репозитория без сети подготовлен снимок всех веток и тегов "
+              "в одном файле: docs/05_report/timetrack_repo.bundle. Восстановление: "
+              "git clone timetrack_repo.bundle timetrack.", indent=False)
+    para(doc, "Публикация на GitHub: создать пустой репозиторий timetrack, затем выполнить "
+              "git remote add origin https://github.com/<пользователь>/timetrack.git, "
+              "git push -u origin main и git push origin --tags.", indent=False)
     para(doc, "Запуск: pip install -e \".[dev]\", затем python run.py; тесты: pytest.", indent=False)
 
     path = OUT / "Отчёт_по_практике_Учёт_рабочего_времени.docx"

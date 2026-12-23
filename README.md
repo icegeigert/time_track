@@ -70,6 +70,27 @@ docs/04_guides/                руководство пользователя �
 docs/05_report/                отчёт по практике, дневник, презентация
 ```
 
+## Публикация на GitHub
+
+Локальный репозиторий уже содержит историю коммитов и теги v0.1–v1.0. Чтобы выложить его:
+
+```bash
+# 1. создать на GitHub пустой репозиторий timetrack (без README и .gitignore)
+git remote add origin https://github.com/<пользователь>/timetrack.git
+git push -u origin main
+git push origin --tags
+```
+
+Если нет доступа к сети с этой машины, перенесите файл
+`docs/05_report/timetrack_repo.bundle` (снимок всех веток и тегов) и восстановите:
+
+```bash
+git clone timetrack_repo.bundle timetrack
+cd timetrack
+git remote add origin https://github.com/<пользователь>/timetrack.git
+git push -u origin main && git push origin --tags
+```
+
 ## Роли и правила
 
 - Сотрудник открывает и закрывает смену, ставит перерывы с причиной и комментарии, видит свои смены за период.
