@@ -8,3 +8,6 @@ data/*.db
 venv/
 .env
 *.log
+
+*.bundle
+*.bundle.lock
